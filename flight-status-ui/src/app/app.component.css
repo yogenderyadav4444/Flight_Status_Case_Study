@@ -1,0 +1,33 @@
+.container {
+  width: 700px;
+  margin: 40px auto;
+  font-family: Arial;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 10px;
+  width: 200px;
+}
+
+button {
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.result-card {
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #f8f8f8;
+}
+
+.error {
+  color: red;
+  margin-top: 20px;
+}

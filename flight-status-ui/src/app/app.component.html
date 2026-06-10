@@ -1,0 +1,71 @@
+<div class="container">
+
+  <h1>Flight Status Search</h1>
+
+  <div class="search-box">
+
+    <input
+      type="text"
+      placeholder="Flight Number"
+      [(ngModel)]="flightNumber">
+
+    <input
+      type="date"
+      [(ngModel)]="date">
+
+    <button (click)="searchFlight()">
+      Search
+    </button>
+
+  </div>
+
+  <div *ngIf="loading">
+    Loading...
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="result" class="result-card">
+
+    <h2>{{ result.flightNumber }}</h2>
+
+    <p
+      [style.color]="
+        result.status === 'OnTime'
+          ? 'green'
+          : result.status === 'Delayed'
+          ? 'orange'
+          : result.status === 'Cancelled' || result.status === 'Diverted'
+          ? 'red'
+          : 'gray'
+      ">
+
+      Status: {{ result.status }}
+
+    </p>
+
+    <p *ngIf="result.gate">
+      Gate: {{ result.gate }}
+    </p>
+
+    <p *ngIf="result.terminal">
+      Terminal: {{ result.terminal }}
+    </p>
+
+    <p *ngIf="result.delayReason">
+      Delay Reason: {{ result.delayReason }}
+    </p>
+
+    <p>
+      Provider: {{ result.provider }}
+    </p>
+
+    <p>
+      Message: {{ result.message }}
+    </p>
+
+  </div>
+
+</div>
